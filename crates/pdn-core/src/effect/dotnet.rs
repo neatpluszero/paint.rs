@@ -15,10 +15,12 @@ pub const CATEGORY: &str = "plugins";
 /// The icon of a plug-in that brings none.
 pub const ICON: &str = "blank_icon.svg";
 
+/// Icon name to PNG bytes.
+type IconMap = std::collections::HashMap<&'static str, std::sync::Arc<[u8]>>;
+
 /// The plug-ins' own menu icons, PNG files by the names [`own_icon`] gives them.
-static ICONS: std::sync::LazyLock<
-    std::sync::RwLock<std::collections::HashMap<&'static str, std::sync::Arc<[u8]>>>,
-> = std::sync::LazyLock::new(Default::default);
+static ICONS: std::sync::LazyLock<std::sync::RwLock<IconMap>> =
+    std::sync::LazyLock::new(Default::default);
 
 /// Keeps the icon an `enumerate` entry carries (`"icon"`, a PNG in base64) and names it by its content, so plug-ins
 /// that share one share its name. [`ICON`] when the entry has none.
