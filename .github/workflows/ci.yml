@@ -117,7 +117,7 @@ jobs:
       - name: Install native codecs and Rust
         run: |
           test "$(uname -m)" = '${{ matrix.arch }}'
-          brew install --overwrite dav1d pkgconf cmake   # see release.yml: the Intel runner's python@3.15 link clash
+          brew install --overwrite python@3.15 dav1d pkgconf cmake   # see release.yml: the Intel runner's python@3.15 link clash
           rustup toolchain install 1.99.1 --profile minimal --target '${{ matrix.target }}'
           echo "PKG_CONFIG_PATH=$(brew --prefix dav1d)/lib/pkgconfig" >> "$GITHUB_ENV"
       - run: cargo +1.99.1 build --locked --release -p paintrs --target '${{ matrix.target }}'

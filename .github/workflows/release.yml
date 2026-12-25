@@ -312,9 +312,10 @@ jobs:
       - name: Install native build tools and Rust
         run: |
           test "$(uname -m)" = '${{ matrix.arch }}'
-          # --overwrite: on the Intel runner Homebrew builds python@3.15 from source (Tier 3), and its links
-          # clash with the image's own /usr/local/bin/python3.15; without it brew install fails at "brew link".
-          brew install --overwrite meson ninja nasm pkgconf cmake autoconf automake libtool cairo pango libpng dylibbundler
+          # On the Intel runner Homebrew builds python@3.15 (a meson dependency) from source, and its links
+          # clash with the image's own /usr/local/bin/python3.15. --overwrite only covers formulae named on
+          # the command line, not dependencies, so python@3.15 is named here.
+          brew install --overwrite python@3.15 meson ninja nasm pkgconf cmake autoconf automake libtool cairo pango libpng dylibbundler
           rustup toolchain install 1.99.1 --profile minimal --target '${{ matrix.target }}'
       # R244: dav1d is linked statically, as on Linux. Homebrew's libdav1d.dylib would not be in the bundle.
       - name: Build dav1d
