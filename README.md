@@ -1,6 +1,7 @@
 <p align="center"><img src="assets/app-icon.svg" width="160" alt="paint.rs logo"></p>
 <h1 align="center">paint.rs</h1>
 <p align="center">An open source, clean-room reimplementation of Paint.NET for Windows, macOS, Linux, FreeBSD, and the web.</p>
+<p align="center"><b><a href="https://neatpluszero.github.io/paint.rs/">Try it in your browser</a></b>: the web build of this branch, nothing to install.</p>
 
 <p align="center"><img src="assets/screenshots/01-main.png" width="100%" alt="paint.rs with a picture made in the app: a sky with a sun flare, a blossoming tree, and the title as an editable text layer"></p>
 
@@ -302,6 +303,9 @@ Linux is the most tested platform.
 ---
 
 ## Web
+
+The latest build of `neat-paint` is at <https://neatpluszero.github.io/paint.rs/>, published to the
+`gh-pages` branch by `.github/workflows/pages.yml` on every push.
 
 Run it locally:
 
